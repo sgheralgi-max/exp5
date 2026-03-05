@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AJAX Search Suggestion</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+body{
+    font-family: Arial;
+}
+#search{
+    width:300px;
+    padding:8px;
+}
+#suggestions{
+    border:1px solid #ccc;
+    width:300px;
+}
+.item{
+    padding:5px;
+    cursor:pointer;
+}
+.item:hover{
+    background:#f0f0f0;
+}
+</style>
+
+<script>
+$(document).ready(function(){
+
+    var data = ["Apple","Banana","Mango","Orange","Pineapple","Grapes","Papaya"];
+
+    $("#search").keyup(function(){
+        var value = $(this).val().toLowerCase();
+        $("#suggestions").empty();
+
+        if(value != ""){
+            $.each(data,function(i,item){
+                if(item.toLowerCase().indexOf(value) >= 0){
+                    $("#suggestions").append("<div class='item'>"+item+"</div>");
+                }
+            });
+        }
+    });
+
+});
+</script>
+
+</head>
+
+<body>
+
+<h2>Search Suggestion Example</h2>
+
+<input type="text" id="search" placeholder="Type to search...">
+
+<div id="suggestions"></div>
+
+</body>
+</html>
