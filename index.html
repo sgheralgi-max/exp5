@@ -31,17 +31,20 @@ $(document).ready(function(){
 
     var data = ["Apple","Banana","Mango","Orange","Pineapple","Grapes","Papaya"];
 
+    // Show all fruits at start
+    $.each(data,function(i,item){
+        $("#suggestions").append("<div class='item'>"+item+"</div>");
+    });
+
     $("#search").keyup(function(){
         var value = $(this).val().toLowerCase();
         $("#suggestions").empty();
 
-        if(value != ""){
-            $.each(data,function(i,item){
-                if(item.toLowerCase().indexOf(value) >= 0){
-                    $("#suggestions").append("<div class='item'>"+item+"</div>");
-                }
-            });
-        }
+        $.each(data,function(i,item){
+            if(item.toLowerCase().indexOf(value) >= 0){
+                $("#suggestions").append("<div class='item'>"+item+"</div>");
+            }
+        });
     });
 
 });
@@ -51,9 +54,9 @@ $(document).ready(function(){
 
 <body>
 
-<h2>Search Suggestion Example</h2>
+<h2>Fruit Search Suggestion</h2>
 
-<input type="text" id="search" placeholder="Type to search...">
+<input type="text" id="search" placeholder="Search fruit...">
 
 <div id="suggestions"></div>
 
